@@ -175,10 +175,15 @@ function IndexEn() {
           {/* Desktop nav */}
           <nav className="hidden flex-1 flex-wrap items-center justify-evenly gap-y-2 text-base font-bold text-muted-foreground md:flex">
             <a href="#about" className="transition hover:text-bordeaux">About</a>
+            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#tchumim" className="transition hover:text-bordeaux">Practice Areas</a>
+            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#mediation" className="transition hover:text-bordeaux">Mediation</a>
+            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#testimonials" className="transition hover:text-bordeaux">Testimonials</a>
+            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#articles" className="transition hover:text-bordeaux">Articles &amp; Insights</a>
+            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#contact" className="transition hover:text-bordeaux">Contact</a>
           </nav>
 
