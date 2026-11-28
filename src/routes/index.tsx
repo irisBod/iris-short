@@ -156,26 +156,26 @@ function Index() {
 
       {/* NAV */}
       <header className="sticky top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-10 md:py-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-4 md:px-6 md:py-5 xl:px-10">
           <a href="#top" className="flex min-w-0 items-center gap-3 font-serif tracking-tight text-ink">
             <img src={ibLogo.url} alt="לוגו IB" width={56} height={56} className="h-10 w-10 shrink-0 object-contain md:h-14 md:w-14" />
             <span className="inline-flex min-w-0 flex-col leading-tight">
-              <span className="truncate text-base md:text-2xl">איריס בודנהיימר</span>
-              <span className="mt-1 hidden w-full justify-center gap-3 text-sm font-bold md:flex md:text-base font-sans text-muted-foreground">
+              <span className="truncate text-base md:text-xl xl:text-2xl">איריס בודנהיימר</span>
+              <span className="mt-1 hidden w-full justify-center gap-3 text-sm font-bold xl:flex xl:text-base font-sans text-muted-foreground">
                 <span>עו״ד</span>
                 <span className="text-lg leading-none">·</span>
                 <span>מגשרת</span>
                 <span className="text-lg leading-none">·</span>
                 <span>נוטריונית</span>
               </span>
-              <span className="mt-0.5 text-xs font-bold font-sans text-muted-foreground md:hidden">
+              <span className="mt-0.5 text-xs font-bold font-sans text-muted-foreground xl:hidden">
                 עו״ד <span className="text-base leading-none">·</span> מגשרת <span className="text-base leading-none">·</span> נוטריונית
               </span>
             </span>
           </a>
 
           {/* Desktop nav */}
-          <nav className="hidden flex-1 flex-wrap items-center justify-evenly gap-y-2 text-base font-bold text-muted-foreground md:flex">
+          <nav className="hidden flex-1 flex-nowrap items-center justify-evenly gap-x-1 whitespace-nowrap text-[11px] font-bold text-muted-foreground lg:flex min-[1060px]:text-[13px] xl:text-[15px] 2xl:text-base">
             <a href="#about" className="transition hover:text-bordeaux">אודות</a>
             <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#tchumim" className="transition hover:text-bordeaux">תחומי עיסוק</a>
@@ -189,7 +189,7 @@ function Index() {
             <a href="#contact" className="transition hover:text-bordeaux">יצירת קשר</a>
           </nav>
 
-          <div className="hidden items-center gap-4 md:flex">
+          <div className="hidden items-center gap-3 lg:flex xl:gap-4">
             <span className="text-sm tracking-wide text-ink">HE</span>
             <span aria-hidden className="text-muted-foreground/40">|</span>
             <Link to="/en" className="text-sm tracking-wide text-muted-foreground transition hover:text-bordeaux">
@@ -197,7 +197,7 @@ function Index() {
             </Link>
             <a
               href="#contact"
-              className="rounded-sm border border-ink bg-ink px-5 py-2.5 text-base font-medium tracking-wide text-cream transition hover:bg-bordeaux hover:border-bordeaux"
+              className="rounded-sm border border-ink bg-ink px-4 py-2 text-sm font-medium tracking-wide text-cream transition hover:bg-bordeaux hover:border-bordeaux xl:px-5 xl:py-2.5 xl:text-base"
             >
               קביעת פגישת ייעוץ
             </a>
@@ -207,7 +207,7 @@ function Index() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? "סגור תפריט" : "פתח תפריט"}
-            className="shrink-0 p-2 text-ink md:hidden"
+            className="shrink-0 p-2 text-ink lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -215,7 +215,7 @@ function Index() {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <nav className="border-t border-border/60 bg-background px-6 py-4 md:hidden">
+          <nav className="border-t border-border/60 bg-background px-6 py-4 lg:hidden">
             <ul className="flex flex-col gap-4 text-base font-bold text-muted-foreground">
               {[
                 { href: "#about", label: "אודות" },
@@ -725,7 +725,7 @@ function Index() {
 
       <a
         href="#contact"
-        className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-sm bg-ink px-6 py-3 text-sm font-medium tracking-wide text-cream shadow-lg shadow-ink/30 transition hover:bg-bordeaux md:hidden"
+        className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-sm bg-ink px-6 py-3 text-sm font-medium tracking-wide text-cream shadow-lg shadow-ink/30 transition hover:bg-bordeaux lg:hidden"
       >
         קביעת פגישה
       </a>
