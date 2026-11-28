@@ -177,15 +177,10 @@ function Index() {
           {/* Desktop nav */}
           <nav className="hidden flex-1 flex-nowrap items-center justify-evenly gap-x-1 whitespace-nowrap text-[11px] font-bold text-muted-foreground lg:flex min-[1060px]:text-[13px] xl:text-[15px] 2xl:text-base">
             <a href="#about" className="transition hover:text-bordeaux">אודות</a>
-            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#tchumim" className="transition hover:text-bordeaux">תחומי עיסוק</a>
-            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#mediation" className="transition hover:text-bordeaux">גישורים ויישוב סכסוכים</a>
-            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#testimonials" className="transition hover:text-bordeaux">המלצות</a>
-            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#articles" className="transition hover:text-bordeaux">תובנות ומאמרים</a>
-            <span aria-hidden className="flex-shrink-0 text-gold">✦</span>
             <a href="#contact" className="transition hover:text-bordeaux">יצירת קשר</a>
           </nav>
 
