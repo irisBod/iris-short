@@ -613,7 +613,7 @@ function Index() {
               <span className="rule-gold mt-8 block" />
             </div>
 
-            <div className="grid gap-px bg-border/70 md:grid-cols-2">
+            <div className="grid gap-px bg-border/70 md:grid-cols-2 md:items-start">
               {testimonials.map((t, i) => (
                 <div key={t.author} className={i === testimonials.length - 1 && testimonials.length % 2 !== 0 ? "md:col-span-2" : ""}>
                   <TestimonialCard quote={t.quote} author={t.author} role={t.role} lang="he" />
