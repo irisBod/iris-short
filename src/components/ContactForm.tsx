@@ -3,7 +3,7 @@ import { useState } from "react";
 type Lang = "he" | "en";
 
 const WHATSAPP_PHONE = "972544924054";
-const EMAIL_TO = "iris@iblaw.co.il";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjywdrgw";
 
 const t = {
   he: {
@@ -26,8 +26,11 @@ const t = {
       "אחר",
     ],
     whatsapp: "שליחה בוואטסאפ",
-    mail: "שליחה במייל",
-    note: "בחרו ערוץ — הפנייה תיפתח מוכנה עם הפרטים, ללא שמירה באתר",
+    submit: "שליחה",
+    sending: "שולח...",
+    success: "תודה, פנייתך התקבלה. אחזור אלייך בהקדם.",
+    failed: "אירעה תקלה בשליחה. אפשר לנסות שוב או לפנות בוואטסאפ.",
+    note: "נא לא לפרט בשלב זה מידע רגיש או חסוי.",
     errorRequired: "נא למלא שם, טלפון ודוא״ל",
     headline: "פנייה מהאתר",
     lName: "שם",
@@ -57,8 +60,11 @@ const t = {
       "Other",
     ],
     whatsapp: "Send via WhatsApp",
-    mail: "Send via email",
-    note: "Choose a channel — your inquiry opens ready with your details, nothing stored on the site",
+    submit: "Send",
+    sending: "Sending...",
+    success: "Thank you, your inquiry has been received. I will get back to you shortly.",
+    failed: "Something went wrong. Please try again or reach out via WhatsApp.",
+    note: "Please do not include sensitive or confidential information at this stage.",
     errorRequired: "Please fill in name, phone and email",
     headline: "Website inquiry",
     lName: "Name",
@@ -78,6 +84,9 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   const [subject, setSubject] = useState("");
   const [desc, setDesc] = useState("");
   const [error, setError] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
+    "idle",
+  );
 
   const buildMessage = () => {
     const subj = subject || c.subjects[0];
@@ -103,6 +112,39 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     return true;
   };
 
+  const submit = async () => {
+    if (!validate()) return;
+    const subj = subject || c.subjects[0];
+    setStatus("sending");
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          subject: subj,
+          message: desc.trim(),
+          _subject: `${c.emailSubjectPrefix} — ${subj}`,
+          _replyto: email.trim(),
+        }),
+      });
+      if (!res.ok) throw new Error(`Formspree request failed: ${res.status}`);
+      setName("");
+      setPhone("");
+      setEmail("");
+      setSubject("");
+      setDesc("");
+      setStatus("success");
+    } catch {
+      setError(c.failed);
+      setStatus("error");
+    }
+  };
 
   const inputCls =
     "w-full rounded-sm border border-border bg-background px-4 py-3 text-[15px] text-ink outline-none transition focus:border-ink";
@@ -211,6 +253,14 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           </p>
         )}
 
+        {status === "success" ? (
+          <p
+            role="status"
+            className="mt-4 rounded-sm border border-border bg-background px-6 py-5 text-center text-[15px] leading-relaxed text-ink"
+          >
+            {c.success}
+          </p>
+        ) : (
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <button
             type="button"
@@ -235,21 +285,19 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             type="button"
             onClick={(e) => {
               e.preventDefault();
-              if (!validate()) return;
-              const { body, subj } = buildMessage();
-              window.location.href = `mailto:${EMAIL_TO}?subject=${encodeURIComponent(
-                `${c.emailSubjectPrefix} — ${subj}`,
-              )}&body=${encodeURIComponent(body)}`;
+              void submit();
             }}
-            className="inline-flex flex-1 items-center justify-center gap-3 rounded-sm border border-ink bg-transparent px-6 py-4 text-sm font-medium tracking-wide text-ink transition hover:bg-ink hover:text-cream"
+            disabled={status === "sending"}
+            className="inline-flex flex-1 items-center justify-center gap-3 rounded-sm border border-ink bg-transparent px-6 py-4 text-sm font-medium tracking-wide text-ink transition hover:bg-ink hover:text-cream disabled:cursor-not-allowed disabled:opacity-60"
           >
             <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2">
               <path d="M3 6h18v12H3z" />
               <path d="M3 6l9 7 9-7" />
             </svg>
-            {c.mail}
+            {status === "sending" ? c.sending : c.submit}
           </button>
         </div>
+        )}
 
         <p className="pt-2 text-center text-xs text-muted-foreground">{c.note}</p>
       </form>
