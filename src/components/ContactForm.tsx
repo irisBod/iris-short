@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+
+import { submitContactInquiry } from "@/lib/contact.functions";
 
 type Lang = "he" | "en";
 
 const WHATSAPP_PHONE = "972544924054";
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xjywdrgw";
 
 const t = {
   he: {
@@ -78,6 +80,7 @@ const t = {
 
 export default function ContactForm({ lang }: { lang: Lang }) {
   const c = t[lang];
+  const sendContactInquiry = useServerFn(submitContactInquiry);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -117,23 +120,17 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     const subj = subject || c.subjects[0];
     setStatus("sending");
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
+      const result = await sendContactInquiry({
+        data: {
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim(),
           subject: subj,
           message: desc.trim(),
-          _subject: `${c.emailSubjectPrefix} — ${subj}`,
-          _replyto: email.trim(),
-        }),
+          language: lang,
+        },
       });
-      if (!res.ok) throw new Error(`Formspree request failed: ${res.status}`);
+      if (!result.delivered) throw new Error("Formspree delivery failed");
       setName("");
       setPhone("");
       setEmail("");
